@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Employee - Employee MS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <nav class="sidebar">
+    <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+    <ul>
+        <li><a href="dashboard.html">Tableau de bord</a></li>
+        <li><a href="employees.html">Employés</a></li>
+        <li><a href="departments.html">Départements</a></li>
+        <li><a href="attendance.html">Présence</a></li>
+        <li><a href="salary.html">Salaire</a></li>
+        <li class="active"><a href="transfer.html">Transfert</a></li>
+        <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+        <li><a href="logs.html">Journal d'Activité</a></li>
+        <li><a href="settings.html">Paramètres</a></li>
+    </ul>
+</nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+
+                <h1>Transférer un Employé</h1>
+
+                <div class="form-container">
+                    <h3>Processus de Transfert</h3>
+                    <form id="transferForm">
+
+                        <div class="input-group">
+                            <label for="fromShopSelect">1. Sélectionner le département actuel</label>
+                            <select id="fromShopSelect" required>
+                                <option value="">Chargement...</option>
+                                </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="employeeToTransferSelect">2. Sélectionner l'employé à transférer</label>
+                            <select id="employeeToTransferSelect" required disabled>
+                                <option value="">-- Sélectionner d'abord un département --</option>
+                                </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="toShopSelect">3. Sélectionner le nouveau département</label>
+                            <select id="toShopSelect" required disabled>
+                                <option value="">-- Sélectionner d'abord un employé --</option>
+                                </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="confirmTransferButton" disabled>Confirmer Transfert</button>
+                    </form>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;"></div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Departments - Employee MS</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+    <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+    <ul>
+        <li><a href="dashboard.html">Tableau de bord</a></li>
+        <li><a href="employees.html">Employés</a></li>
+        <li class="active"><a href="departments.html">Départements</a></li>
+        <li><a href="attendance.html">Présence</a></li>
+        <li><a href="salary.html">Salaire</a></li>
+        <li><a href="transfer.html">Transfert</a></li>
+        <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+        <li><a href="logs.html">Journal d'Activité</a></li>
+        <li><a href="settings.html">Paramètres</a></li>
+    </ul>
+</nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+                
+                <div class="page-header">
+                    <h1>Gérer les Départements</h1>
+                    <button class="btn-primary" id="showAddDepartmentForm">+ Ajouter Département</button>
+                </div>
+
+                <div class="form-container" id="addDepartmentForm" style="display: none;">
+                    <h3>Ajouter un nouveau département</h3>
+                    <form id="departmentForm">
+                        <div class="input-group">
+                            <label for="departmentName">Nom du département</label>
+                            <input type="text" id="departmentName" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Enregistrer</button>
+                    </form>
+                </div>
+
+                <div class="data-table-container">
+                    <h3>Départements Existants</h3>
+                    <table class="data-table" id="departmentsTable">
+                        <thead>
+                            <tr>
+                                <th>S No.</th>
+                                <th>Nom du département</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;">
+        <div class="modal">
+            <h2>Modifier le département</h2>
+            <form id="editDepartmentForm">
+                <div class="input-group">
+                    <label for="editDepartmentName">Nouveau nom</label>
+                    <input type="text" id="editDepartmentName" required>
+                    <input type="hidden" id="editDepartmentId">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEditButton">Annuler</button>
+                    <button type="submit" class="btn-primary">Mettre à jour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

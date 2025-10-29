@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Attendance - Employee MS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <nav class="sidebar">
+            <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+            <ul>
+                <li><a href="dashboard.html">Tableau de bord</a></li>
+                <li><a href="employees.html">Employés</a></li>
+                <li><a href="departments.html">Départements</a></li>
+                <li class="active"><a href="attendance.html">Présence</a></li>
+                <li><a href="salary.html">Salaire</a></li>
+                <li><a href="transfer.html">Transfert</a></li>
+                <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+                <li><a href="logs.html">Journal d'Activité</a></li>
+                <li><a href="settings.html">Paramètres</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+
+                <h1>Gérer la Présence</h1>
+
+                <div class="data-table-container">
+                    <h3>Feuille de Présence du Jour (<span id="currentDateDisplay"></span>)</h3>
+
+                    <div class="input-group" style="max-width: 300px; margin-bottom: 20px;">
+                        <label for="attendanceShopFilter">Filtrer par Département (Shop)</label>
+                        <select id="attendanceShopFilter">
+                            <option value="all">-- Tous les Départements --</option>
+                            </select>
+                    </div>
+
+                    <table class="data-table" id="clockingTable">
+                        <thead>
+                            <tr>
+                                <th>Employé</th>
+                                <th>Département</th>
+                                <th>Statut Actuel</th>
+                                <th>Arrivée</th>
+                                <th>Départ</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clockingTableBody">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="form-container" style="margin-top: 30px;">
+                    <h3>Générer un Rapport de Présence</h3>
+                    <form id="attendanceReportForm">
+                        <div class="input-group">
+                            <label for="reportEmployeeSelect">Employé</label>
+                            <select id="reportEmployeeSelect">
+                                <option value="">Chargement...</option>
+                                </select>
+                        </div>
+
+                        <div style="display: flex; gap: 20px;">
+                            <div class="input-group" style="flex: 1;">
+                                <label for="reportStartDate">Date de Début</label>
+                                <input type="date" id="reportStartDate" required>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <label for="reportEndDate">Date de Fin</label>
+                                <input type="date" id="reportEndDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Générer Rapport</button>
+                    </form>
+
+                    <div class="data-table-container" id="reportResultsContainer" style="display: none; margin-top: 20px;">
+                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h4>Résultats du Rapport</h4>
+                            <button class="btn-primary" id="exportAttendanceReportBtn" style="background-color: #17a2b8;">Exporter CSV</button>
+                        </div>
+                        <table class="data-table" id="reportResultsTable">
+                             <thead>
+                                <tr>
+                                    <th>Employé</th>
+                                    <th>Date</th>
+                                    <th>Périodes Travaillées (Entrée-Sortie)</th>
+                                    <th>Heures Travaillées (Total Jour)</th>
+                                    <th>Département(s)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportResultsBody">
+                                </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" style="text-align: right;"><strong>Total Heures (Période):</strong></td>
+                                    <td id="reportTotalHours" style="font-weight: bold;">--</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;"></div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;"></div>
+    <div class="modal-backdrop" id="editBdModal" style="display: none;"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Salary - Employee MS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+            <ul>
+                <li><a href="dashboard.html">Tableau de bord</a></li>
+                <li><a href="employees.html">Employés</a></li>
+                <li><a href="departments.html">Départements</a></li>
+                <li><a href="attendance.html">Présence</a></li>
+                <li class="active"><a href="salary.html">Salaire</a></li>
+                <li><a href="transfer.html">Transfert</a></li>
+                <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+                <li><a href="logs.html">Journal d'Activité</a></li>
+                <li><a href="settings.html">Paramètres</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+                <h1>Calculer le Salaire</h1>
+
+                <div class="form-container">
+                    <h3>Sélectionner Employé(s) et Période</h3>
+                    <form id="salaryCalculationForm">
+                        <div class="input-group">
+                            <label for="salaryEmployeeSelect" class="label-highlight">Employé(s)</label>
+                            <select id="salaryEmployeeSelect" required>
+                                <option value="">Chargement...</option>
+                                {/* Options loaded by JS */}
+                            </select>
+                            <div id="hourlyRateDisplay" style="margin-top: 10px; font-size: 0.9em; color: #555; display: none;">
+                                Taux Horaire: <span id="selectedEmployeeRate">--</span> DA/heure
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 20px;">
+                            <div class="input-group" style="flex: 1;">
+                                <label for="salaryStartDate" class="label-highlight">Date de Début</label>
+                                <input type="date" id="salaryStartDate" required>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <label for="salaryEndDate" class="label-highlight">Date de Fin</label>
+                                <input type="date" id="salaryEndDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Calculer</button>
+                    </form>
+                </div>
+
+                <div class="data-table-container" id="salaryResults" style="display: none;">
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3>Résultats du Calcul</h3>
+                        <button class="btn-primary" id="exportSalaryReportBtn" style="background-color: #17a2b8;">Exporter CSV</button>
+                    </div>
+
+                    <div id="singleEmployeeSalaryDetails" style="display: none;">
+                        <div id="employeeInfoDisplay"></div>
+                        <hr>
+                        <div id="calculationDetails">
+                            <p><strong>Heures Travaillées:</strong> <span id="totalHoursWorked">--</span></p>
+                            <p><strong>Salaire Brut:</strong> <span id="salaireBrut">--</span> DA</p>
+                            <p><strong>Total Retenues (Non Remboursées):</strong> - <span id="retenueDisplay" class="text-danger">--</span> DA</p>
+                            <p><strong>Total Primes (À Payer):</strong> + <span id="primeDisplay" class="text-success">--</span> DA</p>
+                            <hr>
+                            <p style="font-size: 1.2em;"><strong>Net à Payer:</strong> <strong id="netAPayer" class="text-primary-highlight">--</strong> DA</p>
+                        </div>
+                    </div>
+
+                    <div id="allEmployeesSalarySummary" style="display: none;">
+                        <table class="data-table" id="allEmployeesSalaryTable">
+                            <thead>
+                                <tr>
+                                    <th>Employé</th>
+                                    <th>Heures Travaillées</th>
+                                    <th>Salaire Brut (DA)</th>
+                                    <th>Total Retenues (DA)</th>
+                                    <th>Total Primes (DA)</th>
+                                    <th>Net à Payer (DA)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allEmployeesSalaryBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    {/* Modals */}
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;"></div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;"></div>
+    <div class="modal-backdrop" id="editBdModal" style="display: none;"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

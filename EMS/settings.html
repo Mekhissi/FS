@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres & Administration - Employee MS</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+    <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+    <ul>
+        <li><a href="dashboard.html">Tableau de bord</a></li>
+        <li><a href="employees.html">Employés</a></li>
+        <li><a href="departments.html">Départements</a></li>
+        <li><a href="attendance.html">Présence</a></li>
+        <li><a href="salary.html">Salaire</a></li>
+        <li><a href="transfer.html">Transfert</a></li>
+        <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+        <li><a href="logs.html">Journal d'Activité</a></li>
+        <li class="active"><a href="settings.html">Paramètres</a></li>
+    </ul>
+</nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+                
+                <h1>Paramètres & Gestion des Utilisateurs</h1>
+
+                <div class="data-table-container">
+                    <h3>Gérer les Rôles d'Accès (Admin Uniquement)</h3>
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Email (Utilisateur Supabase)</th>
+                                <th>Rôle Actuel</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="3">Chargement des utilisateurs...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-container" style="margin-top: 30px;">
+                    <h3>Ajouter un nouvel Utilisateur (Admin)</h3>
+                    <form id="addUserForm">
+                        <div class="input-group">
+                            <label for="newUserEmail">Email</label>
+                            <input type="email" id="newUserEmail" required>
+                        </div>
+                         <div class="input-group">
+                            <label for="newUserPassword">Mot de Passe Initial</label>
+                            <input type="password" id="newUserPassword" required>
+                        </div>
+                        <div style="display: flex; gap: 20px;">
+                            <div class="input-group" style="flex: 1;">
+                                <label for="newUserRole">Rôle</label>
+                                <select id="newUserRole" required>
+                                    <option value="admin">Administrateur</option>
+                                    <option value="manager">Manager</option>
+                                </select>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <label for="newUserDepartment">Département (Pour Manager)</label>
+                                <select id="newUserDepartment">
+                                     </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Ajouter Utilisateur</button>
+                    </form>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="editRoleModal" style="display: none;">
+        <div class="modal">
+            <h2>Modifier le Rôle</h2>
+            <form id="editRoleForm">
+                <input type="hidden" id="editUserId">
+                <div class="input-group">
+                    <label>Email de l'utilisateur</label>
+                    <p id="editUserEmailDisplay" style="font-weight: bold; margin: 0; padding: 10px; background-color: #eee; border-radius: 5px;"></p>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div class="input-group" style="flex: 1;">
+                        <label for="editUserRole">Nouveau Rôle</label>
+                        <select id="editUserRole" required>
+                            <option value="admin">Administrateur</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <label for="editUserDepartment">Département (Pour Manager)</label>
+                        <select id="editUserDepartment">
+                             </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelRoleEdit">Annuler</button>
+                    <button type="submit" class="btn-primary">Mettre à jour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;"></div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;"></div>
+    <div class="modal-backdrop" id="editBdModal" style="display: none;"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

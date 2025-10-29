@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Employees - Employee MS</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+    <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+    <ul>
+        <li><a href="dashboard.html">Tableau de bord</a></li>
+        <li class="active"><a href="employees.html">Employés</a></li>
+        <li><a href="departments.html">Départements</a></li>
+        <li><a href="attendance.html">Présence</a></li>
+        <li><a href="salary.html">Salaire</a></li>
+        <li><a href="transfer.html">Transfert</a></li>
+        <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+        <li><a href="logs.html">Journal d'Activité</a></li>
+        <li><a href="settings.html">Paramètres</a></li>
+    </ul>
+</nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+                
+                <div class="page-header">
+                    <h1>Gérer les Employés</h1>
+                    <button class="btn-primary" id="showAddEmployeeForm">+ Ajouter Employé</button>
+                </div>
+
+                <div class="form-container" id="addEmployeeForm" style="display: none;">
+                    <h3>Ajouter un nouvel employé</h3>
+                    <form id="employeeForm">
+                        <div class="input-group">
+                            <label for="employeeName">Nom</label>
+                            <input type="text" id="employeeName" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="employeePhone">Téléphone (Optionnel)</label>
+                            <input type="tel" id="employeePhone">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="employeeDob">Date de Naissance (Optionnel)</label>
+                            <input type="date" id="employeeDob">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="employeeHourlyRate">Taux Horaire (Optionnel)</label>
+                            <input type="number" id="employeeHourlyRate" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label for="employeeDepartment">Département (Shop) (Optionnel)</label>
+                            <select id="employeeDepartment">
+                                <option value="">Chargement...</option>
+                                </select>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Enregistrer Employé</button>
+                    </form>
+                </div>
+
+                <div class="data-table-container">
+                    <h3>Employés Existants</h3>
+                    <table class="data-table" id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Téléphone</th>
+                                <th>Département</th>
+                                <th>Taux Horaire</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+                
+            </div>
+            </main>
+    </div>
+
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;">
+        <div class="modal">
+            <h2>Modifier l'employé</h2>
+            <form id="editEmployeeForm">
+                <input type="hidden" id="editEmployeeId">
+                
+                <div class="input-group">
+                    <label for="editEmployeeName">Nom</label>
+                    <input type="text" id="editEmployeeName" required>
+                </div>
+                <div class="input-group">
+                    <label for="editEmployeePhone">Téléphone (Optionnel)</label>
+                    <input type="tel" id="editEmployeePhone">
+                </div>
+                <div class="input-group">
+                    <label for="editEmployeeDob">Date de Naissance (Optionnel)</label>
+                    <input type="date" id="editEmployeeDob">
+                </div>
+                <div class="input-group">
+                    <label for="editEmployeeHourlyRate">Taux Horaire (Optionnel)</label>
+                    <input type="number" id="editEmployeeHourlyRate" placeholder="0">
+                </div>
+                <div class="input-group">
+                    <label for="editEmployeeDepartment">Département (Shop) (Optionnel)</label>
+                    <select id="editEmployeeDepartment">
+                        </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEmployeeEdit">Annuler</button>
+                    <button type="submit" class="btn-primary">Mettre à jour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;">
+        <div class="modal">
+            <h2>Modifier le département</h2>
+            <form id="editDepartmentForm">
+                <div class="input-group">
+                    <label for="editDepartmentName">Nouveau nom</label>
+                    <input type="text" id="editDepartmentName" required>
+                    <input type="hidden" id="editDepartmentId">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelEditButton">Annuler</button>
+                    <button type="submit" class="btn-primary">Mettre à jour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

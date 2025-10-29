@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bonuses/Deductions - Employee MS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <nav class="sidebar">
+            <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+            <ul>
+                <li><a href="dashboard.html">Tableau de bord</a></li>
+                <li><a href="employees.html">Employés</a></li>
+                <li><a href="departments.html">Départements</a></li>
+                <li><a href="attendance.html">Présence</a></li>
+                <li><a href="salary.html">Salaire</a></li>
+                <li><a href="transfer.html">Transfert</a></li>
+                <li class="active"><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+                <li><a href="logs.html">Journal d'Activité</a></li>
+                <li><a href="settings.html">Paramètres</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+
+                <h1>Gérer les Primes et Retenues</h1>
+
+                <div class="form-container">
+                    <h3>Ajouter une Prime ou Retenue</h3>
+                    <form id="bonusDeductionForm">
+                         <div class="input-group">
+                            <label for="bdEmployeeSelect">Employé</label>
+                            <select id="bdEmployeeSelect" required>
+                                <option value="">Chargement...</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 20px;">
+                            <div class="input-group" style="flex: 1;">
+                                <label for="bdTypeSelect">Type</label>
+                                <select id="bdTypeSelect" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option value="prime">Prime (Bonus)</option>
+                                    <option value="retenue">Retenue (Avance)</option>
+                                </select>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <label for="bdAmount">Montant (DA)</label>
+                                <input type="number" id="bdAmount" step="0.01" placeholder="0.00" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                             <label for="bdDate">Date (Optionnel - défaut aujourd'hui)</label>
+                             <input type="date" id="bdDate">
+                        </div>
+                        <div class="input-group">
+                            <label for="bdDescription">Description (Optionnel)</label>
+                            <input type="text" id="bdDescription" placeholder="Ex: Avance sur salaire, Bonus performance...">
+                        </div>
+                        <button type="submit" class="btn-primary">Enregistrer</button>
+                    </form>
+                </div>
+
+                <div class="data-table-container" style="margin-top: 30px;">
+                    <h3>Historique des Primes et Retenues</h3>
+                    <div class="input-group" style="max-width: 300px; margin-bottom: 15px;">
+                        <label for="bdStatusFilter">Filtrer par Statut</label>
+                        <select id="bdStatusFilter">
+                            <option value="all">Tous</option>
+                            <option value="a_payer">À Payer (Primes)</option>
+                            <option value="paye">Payé (Primes)</option>
+                            <option value="non_rembourse">Non Remboursé (Retenues)</option>
+                            <option value="rembourse">Remboursé (Retenues)</option>
+                        </select>
+                    </div>
+                    <table class="data-table" id="bonusesDeductionsTable">
+                        <thead>
+                            <tr>
+                                <th>Employé</th>
+                                <th>Type</th>
+                                <th>Montant (DA)</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bonusesDeductionsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="editEmployeeModal" style="display: none;"></div>
+    <div class="modal-backdrop" id="editModalBackdrop" style="display: none;"></div>
+
+    <div class="modal-backdrop" id="editBdModal" style="display: none;">
+        <div class="modal">
+            <h2>Modifier Prime/Retenue</h2>
+            <form id="editBdForm">
+                <input type="hidden" id="editBdId">
+                <div class="input-group">
+                    <label>Employé</label>
+                    <p id="editBdEmployeeNameDisplay" style="font-weight: bold; margin: 0; padding: 10px; background-color: #eee; border-radius: 5px;"></p>
+                </div>
+
+                <div style="display: flex; gap: 20px;">
+                     <div class="input-group" style="flex: 1;">
+                        <label for="editBdTypeSelect">Type</label>
+                        <select id="editBdTypeSelect" required>
+                            <option value="prime">Prime (Bonus)</option>
+                            <option value="retenue">Retenue (Avance)</option>
+                        </select>
+                    </div>
+                   <div class="input-group" style="flex: 1;">
+                        <label for="editBdAmount">Montant (DA)</label>
+                        <input type="number" id="editBdAmount" step="0.01" required>
+                    </div>
+                </div>
+
+                 <div class="input-group">
+                     <label for="editBdDate">Date</label>
+                     <input type="date" id="editBdDate" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="editBdDescription">Description (Optionnel)</label>
+                    <input type="text" id="editBdDescription">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelBdEdit">Annuler</button>
+                    <button type="submit" class="btn-primary">Mettre à jour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

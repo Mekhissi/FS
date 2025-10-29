@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Employee MS</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+    <div class="sidebar-header"> <h3>Employee MS</h3> </div>
+    <ul>
+        <li class="active"><a href="dashboard.html">Tableau de bord</a></li>
+        <li><a href="employees.html">Employés</a></li>
+        <li><a href="departments.html">Départements</a></li>
+        <li><a href="attendance.html">Présence</a></li>
+        <li><a href="salary.html">Salaire</a></li>
+        <li><a href="transfer.html">Transfert</a></li>
+        <li><a href="bonuses_deductions.html">Primes/Retenues</a></li>
+        <li><a href="logs.html">Journal d'Activité</a></li>
+        <li><a href="settings.html">Paramètres</a></li>
+    </ul>
+</nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Bienvenue Admin</h2>
+                <a href="#" class="logout-button" id="logoutButton">Déconnexion</a>
+            </header>
+
+            <div class="content-overview">
+                <h1>Aperçu du tableau de bord</h1>
+                
+                <div class="card-container">
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon icon-employees">
+                            <span><i class="fas fa-users"></i></span> 
+                        </div>
+                        <div class="card-info">
+                            <h4>Total Employés</h4>
+                            <p id="total-employees">0</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon icon-departments">
+                            <span><i class="fas fa-building"></i></span>
+                        </div>
+                        <div class="card-info">
+                            <h4>Total Départements</h4>
+                            <p id="total-departments">0</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon icon-primes">
+                            <span><i class="fas fa-arrow-up"></i></span> 
+                        </div>
+                        <div class="card-info">
+                            <h4>Total Primes (À Payer)</h4>
+                            <p id="total-primes-a-payer">0</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-icon icon-avances">
+                            <span><i class="fas fa-arrow-down"></i></span> 
+                        </div>
+                        <div class="card-info">
+                            <h4>Total Avances (Non Remb.)</h4>
+                            <p id="total-avances-non-rembourses">0</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="page-header" style="margin-top: 40px;">
+                    <h1>Statut de Présence (Aujourd'hui)</h1>
+                </div>
+
+                <div id="dashboard-attendance-overview" class="shop-attendance-container">
+                    </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
